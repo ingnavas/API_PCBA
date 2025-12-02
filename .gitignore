@@ -1,0 +1,88 @@
+# ===============================
+# PYTHON
+# ===============================
+
+# Environments
+.venv/
+env/
+venv/
+
+# Bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Compiled C extensions
+*.so
+
+# Virtual environment configs
+pyvenv.cfg
+
+
+# ===============================
+# FASTAPI / APP
+# ===============================
+
+# Logs
+*.log
+
+# Local SQLite (caso use)
+*.db
+*.sqlite3
+
+
+# ===============================
+# EDITOR / VSCODE
+# ===============================
+
+.vscode/
+*.code-workspace
+
+
+# ===============================
+# OS / SISTEMA
+# ===============================
+
+# Windows
+Thumbs.db
+.DS_Store
+desktop.ini
+
+
+# ===============================
+# ENV VARIABLES
+# ===============================
+
+.env
+*.env
+
+
+# ===============================
+# DOCKER / POSTGRES DATA
+# ===============================
+
+# Pastas de dados do Postgres
+pgdata/
+postgres-data/
+db-data/
+
+# Containers e builds
+**/docker-compose.override.yml
+**/docker-compose.local.yml
+
+# ===============================
+# MISC
+# ===============================
+
+# Cache
+*.cache
+.cache/
+
+# Arquivos temporários
+*.tmp
+*.temp
+
+# Arquivos de backup do editor
+*~
+*.bak
+*.old

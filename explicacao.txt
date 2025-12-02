@@ -1,0 +1,163 @@
+✅ 1. O que é um endpoint?
+
+Um endpoint é uma URL da sua API que o cliente (app, navegador, outro serviço) pode chamar.
+
+Exemplos:
+
+GET /dispositivos/
+
+POST /tipos-identificador/
+
+DELETE /dispositivos/10
+
+Cada endpoint executa uma função criada por você no backend.
+
+Em FastAPI, cada endpoint aparece quando você usa:
+
+@router.get("/")
+def list_dispositivos(...):
+    return ...
+
+
+Ou:
+
+@router.post("/")
+def create_dispositivo(...):
+    return ...
+
+✅ 2. O que é um router?
+
+Um router é um arquivo que agrupa endpoints relacionados.
+
+Exemplo:
+
+📄 app/routes/tipo_dispositivo.py
+Contém todos os endpoints sobre tipos de dispositivo.
+
+📄 app/routes/dispositivo.py
+Contém todos os endpoints sobre dispositivos.
+
+Dentro do router, usamos:
+
+router = APIRouter()
+
+
+E depois criamos endpoints dentro desse router.
+
+🧩 3. Como o main.py registra os routers?
+
+O main.py usa:
+
+app.include_router(
+    tipo_dispositivo.router,
+    prefix="/tipos-dispositivos",
+    tags=["Tipos de Dispositivo"]
+)
+
+✔ O que significa cada parte:
+include_router
+
+Adiciona os endpoints desse router ao seu app.
+
+prefix="/tipos-dispositivos"
+
+Coloca esse prefixo em todos os endpoints do arquivo.
+
+Exemplo:
+Dentro do router você tem:
+
+@router.get("/")
+
+
+Então a API final ficará:
+
+👉 GET /tipos-dispositivos/
+(automático)
+
+tags=["Tipos de Dispositivo"]
+
+Serve apenas para organizar a documentação Swagger.
+
+No /docs, você verá uma seção:
+
+Tipos de Dispositivo
+   - GET /tipos-dispositivos/
+   - POST /tipos-dispositivos/
+
+
+Nada mais além disso.
+
+🧩 4. Como o router se relaciona com os models?
+
+Vamos ver o fluxo.
+
+Suponha um endpoint:
+
+@router.get("/")
+def list_dispositivos(db: Session = Depends(get_db)):
+    return db.query(Dispositivo).all()
+
+Fluxo interno explicado:
+
+O endpoint executa a função.
+
+Ele pede uma sessão de banco db via:
+
+Depends(get_db)
+
+
+Ele executa:
+
+db.query(Dispositivo).all()
+
+
+Isso consulta a tabela correspondente ao model Dispositivo
+
+O retorno contém objetos ORM (Dispositivo)
+
+🧩 5. Como o router se relaciona com os schemas (Pydantic)?
+
+Os schemas definem como a API envia e recebe dados.
+
+Exemplo:
+
+class DispositivoOut(BaseModel):
+    id: int
+    nome: str
+    tipo_id: int
+
+    class Config:
+        orm_mode = True
+
+
+Quando um endpoint faz:
+
+@router.get("/", response_model=list[DispositivoOut])
+
+
+O FastAPI:
+
+Pega os objetos do ORM (Dispositivo)
+
+Converte para JSON usando o schema
+
+Garante que a resposta segue o formato correto
+
+Se faltar algum campo → dá erro
+(isso explica seu erro de Field required: tipo_id)
+
+🔗 Fluxo Geral da API (simplificado)
+Cliente → chama Endpoint (URL)
+        → Router recebe a chamada
+        → Executa função do endpoint
+        → Usa Model para acessar o banco
+        → Converte Model → Schema (Pydantic)
+        → Retorna JSON para o cliente
+
+🧠 Resumo rápido
+Componente	Função
+Endpoint	Função exposta na URL
+Router	Agrupa endpoints de um tema
+Schema (Pydantic)	Define entrada/saída da API
+Model (SQLAlchemy)	Representa tabelas do banco
+include_router()	Junta tudo no main.py

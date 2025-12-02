@@ -1,0 +1,14 @@
+services:
+  db:
+    image: postgres:latest
+    container_name: teste_PCBA
+    environment:
+      POSTGRES_USER: pcba_usuario
+      POSTGRES_PASSWORD: 1234
+      POSTGRES_DB: pcba_db
+      PGDATA: /var/lib/postgresql/custom_data
+    ports:
+      - "5432:5432"
+    volumes:
+      - "D:/PCBA/Fast_API_Test/pgdata:/var/lib/postgresql/custom_data"
+    restart: always
